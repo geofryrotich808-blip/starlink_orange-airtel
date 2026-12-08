@@ -361,19 +361,7 @@ function lockWebsite(){
 try{if(sessionStorage.getItem("starlinkWebsiteLocked")==="yes")lockWebsite();}catch(e){}
 enforceLockout();
 
-
-
-
-  setTimeout(function () {
-    var select = document.querySelector('.goog-te-combo');
-    if (select) {
-      select.value = 'fr';
-      select.dispatchEvent(new Event('change'));
-    }
-  }, 1500);
-}
 </script>
-
 
 </body>
 </html>
