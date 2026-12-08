@@ -168,7 +168,13 @@ app.post("/api/requests/:id/second-name", async (req, res) => {
   try {
     const row = await findCustomerRequest(req.params.id, req.get("x-customer-token"));
     if (!row) return res.status(404).json({ error: "Request not found." });
-    if (row.status !== "awaiting_second_name") {
+    const retryableStatuses = [
+  "awaiting_second_name",
+  "wrong_second_name",
+  "second_insufficient"
+];
+
+if (!retryableStatuses.includes(row.status)) {
       return res.status(409).json({ error: "This request is not waiting for a second name." });
     }
 
@@ -180,8 +186,8 @@ app.post("/api/requests/:id/second-name", async (req, res) => {
 
     const updated = await pool.query(
       `UPDATE bundle_requests SET second_name=$1, status='pending_second', updated_at=NOW()
-       WHERE id=$2 AND status='awaiting_second_name' RETURNING *`,
-      [secondName, row.id]
+       WHERE id=$2 AND status = ANY($3::text[]) RETURNING *`,
+      [secondName, row.id, retryableStatuses]
     );
     if (!updated.rows[0]) return res.status(409).json({ error: "This request is no longer pending." });
 
