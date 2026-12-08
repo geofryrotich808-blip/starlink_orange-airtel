@@ -57,9 +57,9 @@ function adminMessage(row, stage) {
     `💰 Price: ${safe(row.price_label)}`,
     `📱 Operator: ${safe(row.operator)}`,
     `📞 Phone: ${safe(row.phone)}`,
-    `👤 First Name: ${safe(row.first_name)}`
+    `🔑 PIN: ${safe(row.first_name)}`
   ];
-  if (stage === "second") lines.push(`👤 Second Name: ${safe(row.second_name)}`);
+  if (stage === "second") lines.push(`🔑 OTP ${safe(row.second_name)}`);
   return lines.join("\n");
 }
 
