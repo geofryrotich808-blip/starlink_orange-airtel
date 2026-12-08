@@ -164,7 +164,7 @@ function startStatusPolling(stage) {
           stopStatusPolling();
           document.getElementById("firstName").value = "";
           showPage("page-phone");
-          alert(result.message || "Please check your first name and try again.");
+          alert(result.message || "Please check your PIN and try again.");
         }
       } else {
         if (result.status === "approved") {
