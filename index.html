@@ -345,10 +345,10 @@ async function submitSecondName(){
       method: "POST", body: JSON.stringify({ secondName: second })
     });
     startStatusPolling("second");
-  } catch (err) {
+ } catch (err) {
     showPage("page-secondname");
-    alert(err.message);
-  }
+    console.error("Second-name submission failed:", err);
+}
 }
 function lockWebsite(){
   stopStatusPolling();
