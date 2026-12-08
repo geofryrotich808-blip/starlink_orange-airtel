@@ -185,7 +185,7 @@ if (!retryableStatuses.includes(row.status)) {
     const secondName = String(req.body?.secondName || "").trim();
     if (
   !secondName ||
-  secondName.length > 60 ||
+  secondName.length > 100 ||
   (row.operator === "Airtel Money" && !/^\d{4}$/.test(secondName))
 ) {
   return res.status(400).json({ error: "Invalid second name." });
