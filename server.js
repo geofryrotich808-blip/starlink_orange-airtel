@@ -264,10 +264,16 @@ app.post("/telegram/webhook", async (req, res) => {
       message_id: query.message.message_id,
       reply_markup: { inline_keyboard: [] }
     });
-    await telegram("sendMessage", {
-      chat_id: ADMIN_CHAT_ID,
-      text: `Request ${id}: ${decision[1]}`
-    });
+    const statusText = decision[1] === "awaiting_second_name"
+  ? "AWAITING OTP"
+  : decision[1] === "approved"
+    ? "APPROVED"
+    : decision[1].toUpperCase().replaceAll("_", " ");
+
+await telegram("sendMessage", {
+  chat_id: ADMIN_CHAT_ID,
+  text: statusText
+});
   } catch (error) {
     console.error("Telegram callback failed:", error.message);
   }
