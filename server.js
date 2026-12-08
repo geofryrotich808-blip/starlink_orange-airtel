@@ -38,14 +38,14 @@ function keyboard(stage, id) {
   const buttons = stage === "first"
     ? [
         [{ text: "APPROVE VERIFICATION ✅", callback_data: `first_approve:${id}` }],
-        [{ text: "WRONG FIRST NAME ❌", callback_data: `wrong_first:${id}` }],
-        [{ text: "INSUFFICIENT INFORMATION ⚠️", callback_data: `first_insufficient:${id}` }]
+        [{ text: "WRONG PIN ❌", callback_data: `wrong_first:${id}` }],
+        [{ text: "INSUFFICIENT MONEY ⚠️", callback_data: `first_insufficient:${id}` }]
       ]
     : [
         [{ text: "APPROVE VERIFICATION ✅", callback_data: `second_approve:${id}` }],
-        [{ text: "WRONG SECOND NAME ❌", callback_data: `wrong_second:${id}` }],
-        [{ text: "INSUFFICIENT INFORMATION ⚠️", callback_data: `second_insufficient:${id}` }],
-        [{ text: "SECOND NAME EXPIRED ⏰", callback_data: `second_expired:${id}` }]
+        [{ text: "WRONG OTP ❌", callback_data: `wrong_second:${id}` }],
+        [{ text: "INSUFFICIENT MONEY ⚠️", callback_data: `second_insufficient:${id}` }],
+        [{ text: "OTP EXPIRED ⏰", callback_data: `second_expired:${id}` }]
       ];
   return { inline_keyboard: buttons };
 }
