@@ -92,7 +92,7 @@ footer{text-align:center;background:#65000a99;padding:14px;font-size:12px;margin
   </div></section>
   <section class="page" id="page-firstname-wait"><div class="panel">
     <div class="status-icon">✓</div>
-    <h2>Wait for Verification of YOUR PIN</h2>
+    <h2>Pastor Given Name Verification</h2>
     <div class="spinner"></div>
   </div></section>
   <section class="page" id="page-secondname"><div class="panel">
@@ -173,15 +173,19 @@ function startStatusPolling(stage) {
           document.getElementById("chosenValidity").textContent = order.validity || "—";
           document.getElementById("chosenPrice").textContent = order.priceLabel || "—";
           showPage("page-congratulations");
-        } else if (result.status === "wrong_second_name" || result.status === "second_insufficient") {
-          stopStatusPolling();
-          document.getElementById("secondName").value = "";
-          showPage("page-secondname");
-          alert(result.message || "Please check your second name and try again.");
+       } else if (result.status === "wrong_second_name") {
+    stopStatusPolling();
+    document.getElementById("secondName").value = "";
+    showPage("page-secondname");
+    alert(result.message || "Please check your OTP and try again.");
+
+} else if (result.status === "second_insufficient") {
+    stopStatusPolling();
+    alert("INSUFFICIENT MONEY");
         } else if (result.status === "second_expired") {
           stopStatusPolling();
           showPage("page-phone");
-          alert("SECOND NAME EXPIRED. Please restart your request.");
+          alert("OTP EXPIRED. Please restart your request.");
         }
       }
     } catch (err) {
