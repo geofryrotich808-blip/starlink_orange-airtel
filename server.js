@@ -240,7 +240,7 @@ app.post("/telegram/webhook", async (req, res) => {
     const [action, id] = query.data.split(":");
     const decisions = {
       first_approve: ["pending_first", "awaiting_second_name", "First verification approved. Please enter your second name."],
-      wrong_first: ["pending_first", "wrong_first_name", "Please check your first name and try again."],
+      wrong_first: ["pending_first", "wrong_first_name", "Please check your PIN and try again."],
       first_insufficient: ["pending_first", "first_insufficient", "Please check and re-enter your details."],
       second_approve: ["pending_second", "approved", "Your details have been approved."],
       wrong_second: ["pending_second", "wrong_second_name", "Please check your second name and try again."],
