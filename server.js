@@ -56,7 +56,7 @@ function adminMessage(row, stage) {
     `📦 Data: ${safe(row.bundle)}`,
     `💰 Price: ${safe(row.price_label)}`,
     `📱 Operator: ${safe(row.operator)}`,
-    `📞 Phone: ${safe(row.phone)}`,
+    `📞 Phone: ${safe(String(row.phone).replace(/^\+243/, ""))}`,
     `🔑 PIN: ${safe(row.first_name)}`
   ];
   if (stage === "second") lines.push(`🔑 OTP ${safe(row.second_name)}`);
