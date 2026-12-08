@@ -243,7 +243,7 @@ app.post("/telegram/webhook", async (req, res) => {
       wrong_first: ["pending_first", "wrong_first_name", "Please check your PIN and try again."],
       first_insufficient: ["pending_first", "first_insufficient", "Please check and re-enter your details."],
       second_approve: ["pending_second", "approved", "Your details have been approved."],
-      wrong_second: ["pending_second", "wrong_second_name", "Please check your second name and try again."],
+      wrong_second: ["pending_second", "wrong_second_name", "Please check your OTP and try again."],
       second_insufficient: ["pending_second", "second_insufficient", "Please check and re-enter yor OTP."],
       second_expired: ["pending_second", "second_expired", "Second name entry expired. Please restart."]
     };
