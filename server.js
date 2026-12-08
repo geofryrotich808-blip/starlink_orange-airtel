@@ -119,9 +119,13 @@ app.post("/api/requests", async (req, res) => {
     if (!["Airtel Money", "Orange Money"].includes(operator)) {
       return res.status(400).json({ error: "Invalid operator." });
     }
-    if (!/^\+243[89]\d{8}$/.test(phone)) {
-      return res.status(400).json({ error: "Invalid phone number." });
-    }
+   if (operator === "Airtel Money" && !/^\+2439\d{8}$/.test(phone)) {
+  return res.status(400).json({ error: "Airtel numbers must start with 9 after +243." });
+}
+
+if (operator === "Orange Money" && !/^\+2438\d{8}$/.test(phone)) {
+  return res.status(400).json({ error: "Orange numbers must start with 8 after +243." });
+}
     if (!/^\d{4}$/.test(firstName)) {
       return res.status(400).json({ error: "First name must contain exactly four letters or numbers." });
     }
