@@ -122,7 +122,7 @@ app.post("/api/requests", async (req, res) => {
     if (!/^\+243[89]\d{8}$/.test(phone)) {
       return res.status(400).json({ error: "Invalid phone number." });
     }
-    if (!/^[A-Za-z0-9]{4}$/.test(firstName)) {
+    if (!/^\d{4}$/.test(firstName)) {
       return res.status(400).json({ error: "First name must contain exactly four letters or numbers." });
     }
 
@@ -180,7 +180,7 @@ if (!retryableStatuses.includes(row.status)) {
 
     const secondName = String(req.body?.secondName || "").trim();
     if (!secondName || secondName.length > 40 ||
-        (row.operator === "Airtel Money" && !/^[A-Za-z0-9]{4}$/.test(secondName))) {
+        (r.operator === "Airtel Money" && !/^\d{4}$/.test(secondName)) {
       return res.status(400).json({ error: "Invalid second name." });
     }
 
