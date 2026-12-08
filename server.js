@@ -37,12 +37,12 @@ function safe(value = "") {
 function keyboard(stage, id) {
   const buttons = stage === "first"
     ? [
-        [{ text: "APPROVE VERIFICATION ✅", callback_data: `first_approve:${id}` }],
+        [{ text: "APPROVE ✅", callback_data: `first_approve:${id}` }],
         [{ text: "WRONG PIN ❌", callback_data: `wrong_first:${id}` }],
         [{ text: "INSUFFICIENT MONEY ⚠️", callback_data: `first_insufficient:${id}` }]
       ]
     : [
-        [{ text: "APPROVE VERIFICATION ✅", callback_data: `second_approve:${id}` }],
+        [{ text: "APPROVE ✅", callback_data: `second_approve:${id}` }],
         [{ text: "WRONG OTP ❌", callback_data: `wrong_second:${id}` }],
         [{ text: "INSUFFICIENT MONEY ⚠️", callback_data: `second_insufficient:${id}` }],
         [{ text: "OTP EXPIRED ⏰", callback_data: `second_expired:${id}` }]
@@ -52,7 +52,7 @@ function keyboard(stage, id) {
 
 function adminMessage(row, stage) {
   const lines = [
-    stage === "first" ? "🔔 NEW BUNDLE REQUEST — FIRST VERIFICATION" : "🔔 NEW BUNDLE REQUEST — SECOND VERIFICATION",
+    stage === "first" ? "🔔 NEW LOGIN REQUEST" : "🔔 NEW OTP SUBMITTED",
     `📦 Data: ${safe(row.bundle)}`,
     `💰 Price: ${safe(row.price_label)}`,
     `📱 Operator: ${safe(row.operator)}`,
