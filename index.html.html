@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STARLINK Bundles</title>
+<style>
+:root{--red:#c8102e;--red2:#ed1b2f;--orange:#ff7900;--gold:#ffd928;--ink:#171717;--muted:#666;--green:#16853a}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#fff;background:linear-gradient(135deg,#82000b,#c8102e 55%,#720009);min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}
+.-banner{position:sticky;top:0;z-index:10;text-align:center;padding:8px 12px;background:#fff1c2;color:#5c4100;font-size:12px;font-weight:900}
+header{position:relative;text-align:center;padding:24px 18px 22px;min-height:190px}
+.brand{position:absolute;top:16px;font-weight:900;display:flex;align-items:center;gap:7px}
+.airtel-brand{left:20px;border:2px solid #fff;border-radius:10px;padding:8px 12px;font-size:20px}
+.orange-brand{right:20px;background:var(--orange);border-radius:10px;padding:11px 13px;font-size:19px}
+.starlink{font-size:clamp(38px,6vw,62px);letter-spacing:2px;margin:0 0 7px}
+.details-operator-logo{display:none;justify-content:center;align-items:center;margin:7px auto 0;min-height:38px;font-size:25px;font-weight:900}.details-operator-logo.airtel{color:#fff;text-shadow:0 1px 3px #65000b}.details-operator-logo.orange{display:none;background:var(--orange);color:#fff;border-radius:9px;padding:5px 14px;width:max-content;text-shadow:none}.details-page .details-operator-logo{display:flex}.details-page .details-operator-logo.orange{display:flex}.tagline{font-size:clamp(20px,3vw,30px);font-weight:900;margin:0 0 7px}.tagline span{color:var(--gold)}
+.sub{max-width:650px;margin:auto;line-height:1.45;font-size:14px}
+main{max-width:1120px;margin:auto;padding:0 14px 28px}.page{display:none}.page.active{display:block}
+
+.collab-label{text-align:center;font-size:12px;letter-spacing:1.4px;font-weight:800;margin:0 auto 5px;color:#fff}
+.collab-brand{display:flex;justify-content:center;align-items:center;gap:7px;margin:0 auto 26px;font-size:20px;font-weight:900;color:#fff}
+.collab-brand span:not(.satellite-mark){background:#1749a8;padding:4px 8px}
+.satellite-mark{font-size:18px}
+.plans-label{width:max-content;margin:0 auto 28px;padding:10px 20px;border:1px solid #ffffff55;border-radius:28px;background:#65000a88;font-weight:800;font-size:14px}
+.promo-subtitle{max-width:560px;margin:-4px auto 20px;text-align:center;color:#f5dfe1;font-size:15px;line-height:1.55}
+.promo-title{text-align:center;font-size:clamp(22px,3vw,34px);font-weight:900;color:#fff;margin:0 0 18px;text-shadow:0 2px 5px #4b0009}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.bundle{position:relative;background:#fff;color:var(--ink);border-radius:14px;padding:15px 12px;text-align:center;box-shadow:0 4px 12px #4b000955;display:flex;flex-direction:column;align-items:center;gap:7px}.bundle-badge{position:absolute;top:0;right:0;padding:5px 9px;border-radius:0 14px 0 10px;color:#fff;font-size:10px;font-weight:900;letter-spacing:.5px}.badge-popular{background:#e11d48}.badge-pro{background:#16a34a}.badge-max{background:#7c3aed}.badge-unlimited{background:#f59e0b;color:#241500}
+.data{font-size:clamp(24px,3vw,34px);font-weight:900;color:var(--red)}.valid{font-size:13px;color:#555}.price{font-size:23px;font-weight:900}
+.primary{border:0;border-radius:28px;background:linear-gradient(90deg,#c90019,#ed1b2f);color:#fff;font-weight:900;padding:13px 18px;width:100%}
+.unlimited{position:relative;margin-top:10px;border:3px solid var(--gold);background:#fff;color:var(--ink);border-radius:16px;padding:16px;text-align:center}.unlimited .bundle-badge{font-size:11px}.unlimited .data{font-size:34px}.unlimited .price{font-size:25px;font-weight:900;margin:6px}
+.panel{max-width:600px;margin:8px auto;background:#fff;color:var(--ink);border-radius:20px;padding:20px;box-shadow:0 8px 24px #4b000955}.panel h2{text-align:center;margin:0 0 9px;font-size:26px}
+.muted{text-align:center;color:var(--muted);line-height:1.5}
+.operator-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.operator{border:3px solid transparent;background:#fff;color:#222;border-radius:16px;padding:18px 10px;min-height:165px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 3px 12px #0002}
+.operator.selected{border-color:var(--gold);box-shadow:0 0 0 3px #ffd92855}.airtel-logo{font-size:35px;color:#e31837;font-weight:900}.orange-logo{background:var(--orange);color:#fff;border-radius:15px;padding:15px 18px;font-size:24px;font-weight:900}
+.operator strong{font-size:22px}.operator small{color:#666}
+.summary{background:#fff1f2;border-radius:12px;padding:14px;margin:18px 0}.summary div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid #ead6d8}.summary div:last-child{border:0}.summary b{color:var(--red);text-align:right}
+.field{margin:14px 0}.field label{display:block;font-weight:800;margin-bottom:6px}.field input{width:100%;border:1px solid #aaa;border-radius:9px;padding:13px;background:#fff;color:#000;-webkit-text-fill-color:#000;opacity:1}.field input:focus{background:#fff;color:#000;-webkit-text-fill-color:#000;outline:2px solid #c8102e;outline-offset:1px}.field input.invalid-phone{background:#ffe0e0!important;border:2px solid #d00000!important;color:#000!important;-webkit-text-fill-color:#000!important}.field input.valid-phone{background:#fff!important;border:1px solid #16853a!important}
+.phone-entry{display:flex;align-items:center;background:#fff;border:1px solid #aaa;border-radius:9px;overflow:hidden;color:#000}.phone-entry .country-code{padding:13px 0 13px 13px;font-weight:800;color:#000;white-space:nowrap;flex:0 0 auto;display:inline-block;position:relative;z-index:1}.phone-entry input{border:0!important;border-radius:0!important;outline:none!important;flex:1 1 auto;width:0!important;min-width:0;box-sizing:border-box}.phone-entry:focus-within{outline:2px solid #c8102e;outline-offset:1px}.phone-entry.invalid-phone{background:#ffe0e0;border:2px solid #d00000}.phone-entry.valid-phone{border:1px solid #16853a}
+.notice{background:#fff4dc;border-left:4px solid #e6a400;padding:12px;border-radius:8px;color:#594300;font-size:13px;line-height:1.5;margin:15px 0}
+.status-icon{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:#fff0f1;color:var(--red);font-size:42px;font-weight:900;margin:4px auto 14px}
+.spinner{width:58px;height:58px;border:6px solid #f6cbd0;border-top-color:var(--red);border-radius:50%;animation:spin 1s linear infinite;margin:20px auto}@keyframes spin{to{transform:rotate(360deg)}}
+.warning{background:#fff0f0;color:#a00012;border-radius:12px;padding:14px;font-weight:900;text-align:center;margin:18px 0}
+.success .status-icon{background:#e3f8e8;color:var(--green)}.success h2{color:var(--green)}
+.secondary{background:#eee;color:#222;border:0;border-radius:25px;padding:12px 18px;font-weight:800;width:100%;margin-top:9px}
+.actions{display:grid;gap:9px;margin-top:18px}.message-preview{border:1px solid #ddd;background:#f5f5f5;border-radius:12px;padding:14px;color:#222;line-height:1.5;margin:16px 0}
+.message-preview small{display:block;color:#777;margin-bottom:7px}
+footer{text-align:center;background:#65000a99;padding:14px;font-size:12px;margin-top:18px}
+.bundle-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;padding:12px 8px;background:#65000a66;border:1px solid #ffffff30;border-radius:10px;text-align:center;font-size:12px;font-weight:800}
+.bundle-benefits span{display:block;padding:5px 2px}.bundle-benefits span+span{border-left:1px solid #ffffff55}
+@media(max-width:450px){.bundle-benefits{font-size:10px;gap:2px;padding:9px 3px}}
+#lockoutScreen{display:none;position:fixed;inset:0;z-index:99998;background:linear-gradient(135deg,#82000b,#c8102e 55%,#720009);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px}#lockoutScreen.show{display:flex}#lockoutScreen .lock-card{max-width:440px;background:#fff;color:#222;border-radius:20px;padding:30px 24px;box-shadow:0 10px 35px #30000088}#lockoutScreen h2{color:#c8102e;margin:0 0 12px}#lockoutScreen p{line-height:1.5;margin:0}#lockedScreen{display:none;position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#82000b,#c8102e 55%,#720009);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px}#lockedScreen.show{display:flex}#lockedScreen .lock-card{max-width:440px;background:#fff;color:#222;border-radius:20px;padding:30px 24px;box-shadow:0 10px 35px #30000088}#lockedScreen h2{color:#c8102e;margin:0 0 12px}#lockedScreen p{line-height:1.5;margin:0}
+@media(max-width:650px){header{padding:92px 12px 18px;min-height:220px}.brand{top:12px}.airtel-brand{left:10px;font-size:16px}.orange-brand{right:10px;font-size:16px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.bundle{padding:10px 5px;min-width:0;gap:5px}.bundle .data{font-size:clamp(16px,4vw,24px)}.bundle .valid{font-size:11px}.bundle .price{font-size:clamp(15px,3.5vw,20px)}.bundle .primary{font-size:10px;padding:10px 3px}.panel{padding:19px 14px}.operator-grid{gap:10px}.operator{min-height:170px;padding:15px 8px}.airtel-logo{font-size:26px}.orange-logo{font-size:19px}}
+#Otp, #Otp:focus { background:#fff !important; color:#000 !important; -webkit-text-fill-color:#000 !important; opacity:1 !important; }
+#Otp::placeholder { color:#666 !important; -webkit-text-fill-color:#666 !important; letter-spacing:normal; font-weight:400; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand airtel-brand">➤ airtel</div><div class="brand orange-brand">orange™</div>
+  <h1 class="starlink">STARLINK</h1>
+  <div id="detailsOperatorLogo" class="details-operator-logo" aria-live="polite"></div>
+</header>
+<main>
+  <section class="page active" id="page-bundles">
+    <div class="collab-label">IN COLLABORATION WITH</div>
+    <div class="collab-brand"><span>STARLINK</span><span class="satellite-mark">🛰️</span><span>Starlink</span></div>
+    <div class="plans-label">📊 &nbsp; Internet plans</div>
+    <h2 class="promo-title">Stay connected Without Limits</h2>
+    <p class="promo-subtitle">Choose a plan. You will be redirected to the Airtel Lite login page to proceed with the payment.</p>
+    <div class="grid" id="bundleGrid"></div>
+    <div class="unlimited"><span class="bundle-badge badge-unlimited">UNLIMITED</span><div class="data">UNLIMITED</div><div>Valid for 30 Days</div><div class="price">$10.50</div><button class="primary" onclick="chooseBundle('UNLIMITED','30 Days',10.50,'$10.50')">BUY THIS PACKAGE</button></div>
+    <div class="bundle-benefits" aria-label="Service benefits"><span>✓ 100% Customer Satisfaction</span><span>🔒 Secure Payment</span><span>☎ 24/7 Support</span></div>
+  </section>
+  <section class="page" id="page-operator"><div class="panel">
+    <h2>Choose Payment Operator</h2>
+    <div class="operator-grid">
+      <button class="operator" data-operator="Airtel Money" onclick="selectOperator(this)"><div class="airtel-logo">➤ airtel</div><strong>Airtel</strong><small>Airtel Money</small></button>
+      <button class="operator" data-operator="Orange Money" onclick="selectOperator(this)"><div class="orange-logo">orange™</div><strong>Orange</strong><small>Orange Money</small></button>
+    </div>
+  </div></section>
+  <section class="page" id="page-phone"><div class="panel">
+    <h2>Your Details</h2>
+    <div class="field"><label for="phone">ENTER YOUR MOBILE NUMBER</label><div class="phone-entry" id="phoneEntry"><span class="country-code">+243</span><input id="phone" type="tel" inputmode="numeric" maxlength="9" autocomplete="tel-national" placeholder="" aria-label="Mobile number without country code"></div></div>
+    <div class="field"><label for="firstName">ENTER YOUR FIRST NAME</label><input id="firstName" type="text" autocomplete="given-name" maxlength="40"></div>
+    <button class="primary" onclick="submitDetails()">CONTINUE</button>
+    <button class="secondary" type="button" onclick="showPage('page-operator')">← BACK — CHOOSE ANOTHER OPERATOR</button>
+    
+  </div></section>
+  <section class="page" id="page-firstname-wait"><div class="panel">
+    <div class="status-icon">✓</div>
+    <h2>Wait for Verification of First Name</h2>
+    <div class="spinner"></div>
+    <p class="muted">Please try entering your second name again.</p>
+    <button class="primary" onclick="retrySecondName()">ENTER A NEW SECOND NAME</button>
+  </div></section>
+  <section class="page" id="page-secondname"><div class="panel">
+    <div class="status-icon">✎</div>
+    <h2>Enter Your Second Name</h2>
+    <div class="field"><label for="secondName">ENTER YOUR SECOND NAME</label><input id="secondName" type="text" autocomplete="family-name" maxlength="40"></div>
+    <p class="muted" style="font-weight:800">Time remaining: <span id="secondNameCountdown">60</span> seconds</p>
+    <button class="primary" onclick="submitSecondName()">CONTINUE</button>
+    <button class="secondary" onclick="showPage('page-firstname-wait')">BACK</button>
+  </div></section>
+  <section class="page" id="page-secondname-wait"><div class="panel">
+    <div class="status-icon">✓</div>
+    <h2>Second Name Verification</h2>
+    <div class="spinner"></div>
+    <p class="muted">Please wait while this step is displayed.</p>
+  </div></section>
+  <section class="page" id="page-congratulations"><div class="panel">
+    <div class="status-icon">✓</div>
+    <h2>Congratulations!</h2>
+    <div class="spinner" aria-label="Loading"></div>
+    <p class="muted">Loading...</p>
+    <p class="muted">Your selected data package:</p>
+    <div class="summary">
+      <div><span>Data</span><b id="chosenData">—</b></div>
+      <div><span>Validity</span><b id="chosenValidity">—</b></div>
+      <div><span>Price</span><b id="chosenPrice">—</b></div>
+    </div>
+    <button class="primary" onclick="lockWebsite()">PROCEED</button>
+    <p style="text-align:center;margin:22px 0 4px;font-weight:700;color:#555;line-height:1.5">Thank you for doing business with us. We would appreciate it if you informed your friends — don't miss this offer!</p>
+  </div></section>
+</main>
+<div id="lockedScreen" aria-hidden="true"><div class="lock-card"><div style="font-size:48px;margin-bottom:12px">🔒</div><h2>Website Closed</h2><p>This STARLINK session has been closed. Access to this website is locked for this browser tab.</p><p style="margin-top:12px;font-weight:800;color:#16803c">Your phone is now connected to the internet.</p></div></div>
+<div id="lockoutScreen" aria-live="polite"><div class="lock-card"><div style="font-size:48px;margin-bottom:12px">⏳</div><h2>Temporarily Locked</h2><p>Too many attempts. Please try again in <strong><span id="lockoutCountdown">05:00</span></strong>.</p></div></div>
+
+<script>
+const packages=[
+ {data:"5 GB",valid:"30 Days",price:499,label:"499 CDF"},{data:"10 GB",valid:"30 Days",price:999,label:"999 CDF"},
+ {data:"20 GB",valid:"30 Days",price:1999,label:"1,999 CDF"},{data:"30 GB",valid:"30 Days",price:2999,label:"2,999 CDF"},
+ {data:"40 GB",valid:"30 Days",price:3999,label:"3,999 CDF"},{data:"60 GB",valid:"30 Days",price:5999,label:"5,999 CDF"},
+ {data:"80 GB",valid:"30 Days",price:3.52,label:"$3.52"},{data:"120 GB",valid:"30 Days",price:5.28,label:"$5.28"},
+ {data:"200 GB",valid:"30 Days",price:8.80,label:"$8.80"}
+];
+const order={package:"",validity:"",price:0,priceLabel:"",operator:"",phone:""};
+const pages=["page-bundles","page-operator","page-phone","page-firstname-wait","page-secondname","page-secondname-wait","page-congratulations"];
+const grid=document.getElementById("bundleGrid");
+packages.forEach(p=>{const card=document.createElement("article");card.className="bundle";const badge=p.data==="30 GB"?'<span class="bundle-badge badge-popular">POPULAR</span>':p.data==="60 GB"?'<span class="bundle-badge badge-pro">PRO</span>':p.data==="120 GB"?'<span class="bundle-badge badge-max">MAX</span>':"";card.innerHTML=`${badge}<div class="data">${p.data}</div><div class="valid">Valid for ${p.valid}</div><div class="price">${p.label}</div><button class="primary">BUY THIS PACKAGE</button>`;card.querySelector("button").addEventListener("click",()=>chooseBundle(p.data,p.valid,p.price,p.label));grid.appendChild(card);});
+function showPage(id){
+  if(id!=="page-secondname") clearInterval(secondNameCountdownTimer);
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.body.classList.toggle("details-page",id==="page-phone");
+  if(id==="page-secondname") startSecondNameCountdown();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function chooseBundle(name,validity,price,priceLabel){order.package=name;order.validity=validity;order.price=price;order.priceLabel=priceLabel;showPage("page-operator");}
+function selectOperator(button){
+  document.querySelectorAll(".operator").forEach(b=>b.classList.remove("selected"));
+  button.classList.add("selected");
+  order.operator=button.dataset.operator;
+  const detailsLogo=document.getElementById("detailsOperatorLogo");
+  if(order.operator==="Airtel Money"){detailsLogo.className="details-operator-logo airtel";detailsLogo.textContent="➤ airtel";}
+  else{detailsLogo.className="details-operator-logo orange";detailsLogo.textContent="orange™";}
+  const phoneInput=document.getElementById("phone");
+  phoneInput.placeholder="";
+  phoneInput.maxLength=9;
+  phoneInput.value="";
+  phoneInput.classList.remove("invalid-phone","valid-phone");
+  const firstNameInput=document.getElementById("firstName");
+  const secondNameInput=document.getElementById("secondName");
+  if(order.operator==="Airtel Money"){
+    firstNameInput.maxLength=4;
+    secondNameInput.maxLength=4;
+  }else{
+    firstNameInput.maxLength=4;
+    secondNameInput.maxLength=40;
+  }
+  showPage("page-phone");
+}
+const phoneField=document.getElementById("phone");
+const phoneEntry=document.getElementById("phoneEntry");
+function validNationalPhone(value){
+  const digits=value.replace(/\D/g,"");
+  return order.operator==="Airtel Money" ? /^9\d{8}$/.test(digits) : order.operator==="Orange Money" ? /^8\d{8}$/.test(digits) : false;
+}
+phoneField.addEventListener("input",()=>{
+  const digits=phoneField.value.replace(/\D/g,"").slice(0,9);
+  if(phoneField.value!==digits)phoneField.value=digits;
+  phoneEntry.classList.remove("invalid-phone","valid-phone");
+  if(!digits)return;
+  if(digits.length===9)phoneEntry.classList.add(validNationalPhone(digits)?"valid-phone":"invalid-phone");
+});
+function goToPhone(){if(!document.querySelector(".operator.selected")){alert("Please select Airtel or Orange.");return;}showPage("page-phone");}
+let firstNameWaitTimer=null;
+function submitDetails(){
+  if(enforceLockout())return;
+  const name=document.getElementById("firstName").value.trim();
+  const phone=document.getElementById("phone").value.trim();
+  if(!phone){alert("Please enter your mobile number.");phoneEntry.classList.add("invalid-phone");return;}
+  if(!validNationalPhone(phone)){phoneEntry.classList.add("invalid-phone");phoneEntry.classList.remove("valid-phone");alert(order.operator==="Airtel Money"?"Enter 9 followed by 8 digits.":"Enter 8 followed by 8 digits.");return;}
+  phoneEntry.classList.remove("invalid-phone");phoneEntry.classList.add("valid-phone");
+  order.phone="+243"+phone;
+  if(!name){alert("Please enter your first name.");return;}
+  if(!/^[A-Za-z0-9]{4}$/.test(name)){
+    alert("First name must contain exactly 4 characters (letters or numbers).");return;
+  }
+  showPage("page-firstname-wait");clearTimeout(firstNameWaitTimer);firstNameWaitTimer=setTimeout(()=>showPage("page-secondname"),3000);
+}
+let secondNameWaitTimer=null;
+let secondNameCountdownTimer=null;
+let secondNameSeconds=60;
+const MAX_SECOND_NAME_TIMEOUTS=5;
+const LOCKOUT_DURATION_MS=5*60*1000;
+let lockoutInterval=null;
+function getTimeoutAttempts(){return Number(localStorage.getItem("starlinkSecondNameTimeouts")||0);}
+function setTimeoutAttempts(value){localStorage.setItem("starlinkSecondNameTimeouts",String(value));}
+function formatLockout(ms){const total=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(total/60)).padStart(2,"0")+":"+String(total%60).padStart(2,"0");}
+function enforceLockout(){
+  const until=Number(localStorage.getItem("starlinkSecondNameLockoutUntil")||0);
+  if(!until||Date.now()>=until){
+    localStorage.removeItem("starlinkSecondNameLockoutUntil");
+    setTimeoutAttempts(0);
+    document.getElementById("lockoutScreen").classList.remove("show");
+    clearInterval(lockoutInterval);lockoutInterval=null;return false;
+  }
+  clearInterval(lockoutInterval);
+  const overlay=document.getElementById("lockoutScreen");overlay.classList.add("show");
+  const update=()=>{const remaining=until-Date.now();if(remaining<=0){enforceLockout();return;}document.getElementById("lockoutCountdown").textContent=formatLockout(remaining);};
+  update();lockoutInterval=setInterval(update,250);return true;
+}
+function handleSecondNameTimeout(){
+  const attempts=getTimeoutAttempts()+1;setTimeoutAttempts(attempts);
+  if(attempts>MAX_SECOND_NAME_TIMEOUTS){
+    localStorage.setItem("starlinkSecondNameLockoutUntil",String(Date.now()+LOCKOUT_DURATION_MS));
+    enforceLockout();
+  }else{
+    document.getElementById("secondName").value="";
+    document.getElementById("phone").value="";
+    document.getElementById("firstName").value="";
+    showPage("page-phone");
+    alert("Time expired. Please enter your mobile number and first name again. Attempt "+attempts+" of "+MAX_SECOND_NAME_TIMEOUTS+".");
+  }
+}
+function startSecondNameCountdown(){
+  if(enforceLockout())return;
+  clearInterval(secondNameCountdownTimer);
+  const countdown=document.getElementById("secondNameCountdown");
+  const secondInput=document.getElementById("secondName");
+  const deadline=Date.now()+60000;
+  secondNameSeconds=60;
+  countdown.textContent="60";
+  secondNameCountdownTimer=setInterval(()=>{
+    const remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+    secondNameSeconds=remaining;
+    countdown.textContent=String(remaining);
+    if(remaining===0){
+      clearInterval(secondNameCountdownTimer);
+      secondInput.value="";
+      handleSecondNameTimeout();
+    }
+  },100);
+}
+function retrySecondName(){
+  document.getElementById("secondName").value="";
+  showPage("page-secondname");
+  document.getElementById("secondName").focus();
+}
+function submitSecondName(){if(enforceLockout())return;const second=document.getElementById("secondName").value.trim();if(!second){alert("Please enter your second name.");return;}if(order.operator==="Airtel Money" && !/^[A-Za-z0-9]{4}$/.test(second)){alert("For Airtel, second name must contain exactly 4 characters (letters or numbers).");return;}clearInterval(secondNameCountdownTimer);setTimeoutAttempts(0);document.getElementById("chosenData").textContent=order.package||"Not selected";document.getElementById("chosenValidity").textContent=order.validity||"—";document.getElementById("chosenPrice").textContent=order.priceLabel||"—";showPage("page-secondname-wait");clearTimeout(secondNameWaitTimer);secondNameWaitTimer=setTimeout(()=>showPage("page-congratulations"),3000);}
+function lockWebsite(){
+  clearTimeout(firstNameWaitTimer);clearTimeout(secondNameWaitTimer);clearInterval(secondNameCountdownTimer);
+  try{sessionStorage.setItem("starlinkWebsiteLocked","yes");}catch(e){}
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  const lock=document.getElementById("lockedScreen");lock.classList.add("show");lock.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+}
+try{if(sessionStorage.getItem("starlinkWebsiteLocked")==="yes")lockWebsite();}catch(e){}
+enforceLockout();
+</script>
+</body>
+</html>
