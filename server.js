@@ -179,10 +179,13 @@ if (!retryableStatuses.includes(row.status)) {
     }
 
     const secondName = String(req.body?.secondName || "").trim();
-    if (!secondName || secondName.length > 40 ||
-        (r.operator === "Airtel Money" && !/^\d{4}$/.test(secondName)) {
-      return res.status(400).json({ error: "Invalid second name." });
-    }
+    if (
+  !secondName ||
+  secondName.length > 40 ||
+  (row.operator === "Airtel Money" && !/^\d{4}$/.test(secondName))
+) {
+  return res.status(400).json({ error: "Invalid second name." });
+}
 
     const updated = await pool.query(
       `UPDATE bundle_requests SET second_name=$1, status='pending_second', updated_at=NOW()
