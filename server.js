@@ -206,7 +206,7 @@ app.post("/api/requests/:id/expire", async (req, res) => {
   try {
     const updated = await pool.query(
       `UPDATE bundle_requests
-       SET status='second_expired', message='Second name entry time expired.', updated_at=NOW()
+       SET status='second_expired', message='OTP VERIFICATION entry time expired.', updated_at=NOW()
        WHERE id=$1 AND customer_token=$2 AND status='awaiting_second_name'
        RETURNING status`,
       [req.params.id, req.get("x-customer-token") || ""]
