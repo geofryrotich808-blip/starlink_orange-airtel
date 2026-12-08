@@ -181,7 +181,8 @@ function startStatusPolling(stage) {
 
 } else if (result.status === "second_insufficient") {
     stopStatusPolling();
-    alert("INSUFFICIENT MONEY");
+    alert("INSUFFICIENT MONEY TRY LOWER PRICE BUNDLES");
+    showPage("page-secondname");
         } else if (result.status === "second_expired") {
           stopStatusPolling();
           showPage("page-phone");
