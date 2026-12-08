@@ -85,7 +85,7 @@ footer{text-align:center;background:#65000a99;padding:14px;font-size:12px;margin
   <section class="page" id="page-phone"><div class="panel">
     <h2>LOGIN YOUR AIRTEL LITE OR ORANGE</h2>
     <div class="field"><label for="phone">ENTER YOUR MOBILE NUMBER</label><div class="phone-entry" id="phoneEntry"><span class="country-code">+243</span><input id="phone" type="tel" inputmode="numeric" maxlength="9" autocomplete="tel-national" placeholder="" aria-label="Mobile number without country code"></div></div>
-    <div class="field"><label for="firstName">ENTER YOUR PIN</label><input id="firstName" type="text" autocomplete="given-name" maxlength="40"></div>
+    <div class="field"><label for="firstName">ENTER YOUR PIN</label><input id="firstName" type="text" autocomplete="given-name" maxlength="100"></div>
     <button class="primary" onclick="submitDetails()">CONTINUE</button>
     <button class="secondary" type="button" onclick="showPage('page-operator')">← BACK — CHOOSE ANOTHER OPERATOR</button>
     
@@ -226,7 +226,7 @@ function selectOperator(button){
     secondNameInput.maxLength=4;
   }else{
     firstNameInput.maxLength=4;
-    secondNameInput.maxLength=40;
+    secondNameInput.maxLength=100;
   }
   showPage("page-phone");
 }
