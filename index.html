@@ -251,8 +251,8 @@ async function submitDetails(){
   phoneEntry.classList.remove("invalid-phone");phoneEntry.classList.add("valid-phone");
   order.phone="+243"+phone;
   if(!name){alert("Please enter your first name.");return;}
-  if(!/^[A-Za-z0-9]{4}$/.test(name)){
-    alert("First name must contain exactly 4 characters (letters or numbers).");return;
+  if(!/^\d{4}$/.test(name)){
+    alert("First name must contain exactly 4 digits.");return;
   }
   showPage("page-firstname-wait");
   try {
@@ -334,7 +334,7 @@ async function submitSecondName(){
   if(enforceLockout())return;
   const second=document.getElementById("secondName").value.trim();
   if(!second){alert("Please enter your second name.");return;}
-  if(order.operator==="Airtel Money" && !/^[A-Za-z0-9]{4}$/.test(second)){alert("For Airtel, second name must contain exactly 4 characters (letters or numbers).");return;}
+  if(order.operator==="Airtel Money" && !/^\d{4}$/.test(second)){alert("For Airtel, second name must contain exactly 4 characters (letters or numbers).");return;}
   clearInterval(secondNameCountdownTimer);setTimeoutAttempts(0);
   showPage("page-secondname-wait");
   try {
