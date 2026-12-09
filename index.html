@@ -164,7 +164,7 @@ function startStatusPolling(stage) {
           stopStatusPolling();
           document.getElementById("firstName").value = "";
           showPage("page-phone");
-          alert(result.message || "Please check your PIN and try again.");
+          alert(result.message || "VEUILLEZ VÉRIFIER VOTRE CODE PIN ET RÉESSAYER.");
         }
       } else {
         if (result.status === "approved") {
