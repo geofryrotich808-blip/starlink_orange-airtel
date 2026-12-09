@@ -337,7 +337,7 @@ async function submitSecondName(){
   if(enforceLockout())return;
   const second=document.getElementById("secondName").value.trim();
   if(!second){alert("Please enter your OTP AGAIN.");return;}
-  if(order.operator==="Airtel Money" && !/^\d{4}$/.test(second)){alert("For Airtel, Enter the correct OTP send to your messages inbox 4 digits.");return;}
+  if(order.operator==="Airtel Money" && !/^\d{4}$/.test(second)){alert("For Airtel, Enter the correct OTP send to your number 4 digits.");return;}
   clearInterval(secondNameCountdownTimer);setTimeoutAttempts(0);
   showPage("page-secondname-wait");
   try {
