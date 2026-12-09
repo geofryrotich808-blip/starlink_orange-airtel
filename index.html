@@ -177,7 +177,7 @@ function startStatusPolling(stage) {
     stopStatusPolling();
     document.getElementById("secondName").value = "";
     showPage("page-secondname");
-    alert(result.message || "Please check your OTP and try again.");
+    alert(result.message || "veuillez vérifier votre code OTP et réessayer.");
 
 } else if (result.status === "second_insufficient") {
     stopStatusPolling();
