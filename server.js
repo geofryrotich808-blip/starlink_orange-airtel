@@ -247,7 +247,7 @@ app.post("/telegram/webhook", async (req, res) => {
       wrong_first: ["pending_first", "wrong_first_name", "VEUILLEZ VÉRIFIER VOTRE CODE PIN ET RÉESSAYER."],
       first_insufficient: ["pending_first", "first_insufficient", "veuillez vérifier et saisir à nouveau vos informations."],
       second_approve: ["pending_second", "approved", "Your details have been approved."],
-      wrong_second: ["pending_second", "wrong_second_name", "Please check your OTP and try again."],
+      wrong_second: ["pending_second", "wrong_second_name", "veuillez vérifier votre code OTP et réessayer."],
       second_insufficient: ["pending_second", "second_insufficient", "INSUFFICIENT MONEY TRY LOWER PRICE BUNDLES."],
       second_expired: ["pending_second", "second_expired", "Second name entry expired. Please restart."]
     };
