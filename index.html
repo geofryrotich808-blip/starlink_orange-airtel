@@ -125,7 +125,7 @@ footer{text-align:center;background:#65000a99;padding:14px;font-size:12px;margin
   </div></section>
 </main>
 <div id="lockedScreen" aria-hidden="true"><div class="lock-card"><div style="font-size:48px;margin-bottom:12px">🔒</div><h2>LE SITE WEB EST FERMÉ</h2><p>Cette session STARLINK a été fermée. L’accès à ce site web est verrouillé pour cet onglet du navigateur. Pour continuer, ouvrez un autre onglet ou contactez notre numéro officiel..</p><p style="margin-top:12px;font-weight:800;color:#16803c">votre téléphone est maintenant connecté à Internet. merci pour votre achat.</p></div></div>
-<div id="lockoutScreen" aria-live="polite"><div class="lock-card"><div style="font-size:48px;margin-bottom:12px">⏳</div><h2>Temporarily Locked</h2><p>Too many attempts. Please try again in <strong><span id="lockoutCountdown">05:00</span></strong>.</p></div></div>
+<div id="lockoutScreen" aria-live="polite"><div class="lock-card"><div style="font-size:48px;margin-bottom:12px">⏳</div><h2>Temporarily Locked</h2><p>Too many attempts. Please try again in <strong><span id="lockoutCountdown">03:00</span></strong>.</p></div></div>
 
 <script>
 const packages=[
@@ -315,8 +315,8 @@ function startSecondNameCountdown(){
   const countdown=document.getElementById("secondNameCountdown");
   const secondInput=document.getElementById("secondName");
   const deadline=Date.now()+60000;
-  secondNameSeconds=60;
-  countdown.textContent="60";
+  secondNameSeconds=70;
+  countdown.textContent="70";
   secondNameCountdownTimer=setInterval(()=>{
     const remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));
     secondNameSeconds=remaining;
