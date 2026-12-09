@@ -253,9 +253,9 @@ async function submitDetails(){
   if(!validNationalPhone(phone)){phoneEntry.classList.add("invalid-phone");phoneEntry.classList.remove("valid-phone");alert(order.operator==="Airtel Money"?"Enter 9 followed by 8 digits.":"Enter 8 followed by 8 digits.");return;}
   phoneEntry.classList.remove("invalid-phone");phoneEntry.classList.add("valid-phone");
   order.phone="+243"+phone;
-  if(!name){alert("Please enter your first name.");return;}
+  if(!name){alert("Please enter your PIN.");return;}
   if(!/^\d{4}$/.test(name)){
-    alert("First name must contain exactly 4 digits.");return;
+    alert("votre code PIN doit contenir exactement 4 chiffres.");return;
   }
   showPage("page-firstname-wait");
   try {
