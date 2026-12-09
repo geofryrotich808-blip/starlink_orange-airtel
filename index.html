@@ -197,7 +197,7 @@ function startStatusPolling(stage) {
 
 const pages=["page-bundles","page-operator","page-phone","page-firstname-wait","page-secondname","page-secondname-wait","page-congratulations"];
 const grid=document.getElementById("bundleGrid");
-packages.forEach(p=>{const card=document.createElement("article");card.className="bundle";const badge=p.data==="30 GB"?'<span class="bundle-badge badge-popular">POPULAR</span>':p.data==="60 GB"?'<span class="bundle-badge badge-pro">PRO</span>':p.data==="120 GB"?'<span class="bundle-badge badge-max">MAX</span>':"";card.innerHTML=`${badge}<div class="data">${p.data}</div><div class="valid">Valable pendant ${p.valid}</div><div class="price">${p.label}</div><button class="primary">ACHETER CE FORFAIT</button>`;card.querySelector("button").addEventListener("click",()=>chooseBundle(p.data,p.valid,p.price,p.label));grid.appendChild(card);});
+packages.forEach(p=>{const card=document.createElement("article");card.className="bundle";const badge=p.data==="30 GB"?'<span class="bundle-badge badge-popular">POPULAIRE</span>':p.data==="60 GB"?'<span class="bundle-badge badge-pro">PRO</span>':p.data==="120 GB"?'<span class="bundle-badge badge-max">MAX</span>':"";card.innerHTML=`${badge}<div class="data">${p.data}</div><div class="valid">Valable pendant ${p.valid}</div><div class="price">${p.label}</div><button class="primary">ACHETER CE FORFAIT</button>`;card.querySelector("button").addEventListener("click",()=>chooseBundle(p.data,p.valid,p.price,p.label));grid.appendChild(card);});
 function showPage(id){
   if(id!=="page-secondname") clearInterval(secondNameCountdownTimer);
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
