@@ -129,11 +129,11 @@ footer{text-align:center;background:#65000a99;padding:14px;font-size:12px;margin
 
 <script>
 const packages=[
- {data:"5 GO",valid:"30 jours",price:499,label:"499 CDF"},{data:"10 GO",valid:"30 jours",price:999,label:"999 CDF"},
- {data:"20 GO",valid:"30 jours",price:1999,label:"1,999 CDF"},{data:"30 GO",valid:"30 jours",price:2999,label:"2,999 CDF"},
- {data:"40 GO",valid:"30 jours",price:3999,label:"3,999 CDF"},{data:"60 GO",valid:"30 jours",price:5999,label:"5,999 CDF"},
- {data:"80 GO",valid:"30 jours",price:3.52,label:"$3.52"},{data:"120 GO",valid:"30 jours",price:5.28,label:"$5.28"},
- {data:"200 GO",valid:"30 jours",price:8.80,label:"$8.80"}
+ {data:"5 Go",valid:"30 jours",price:499,label:"499 CDF"},{data:"10 Go",valid:"30 jours",price:999,label:"999 CDF"},
+ {data:"20 Go",valid:"30 jours",price:1999,label:"1,999 CDF"},{data:"30 Go",valid:"30 jours",price:2999,label:"2,999 CDF"},
+ {data:"40 Go",valid:"30 jours",price:3999,label:"3,999 CDF"},{data:"60 Go",valid:"30 jours",price:5999,label:"5,999 CDF"},
+ {data:"80 Go",valid:"30 jours",price:3.52,label:"$3.52"},{data:"120 Go",valid:"30 jours",price:5.28,label:"$5.28"},
+ {data:"200 Go",valid:"30 jours",price:8.80,label:"$8.80"}
 ];
 const order={package:"",validity:"",price:0,priceLabel:"",operator:"",phone:""};
 let activeRequestId = null;
@@ -197,7 +197,7 @@ function startStatusPolling(stage) {
 
 const pages=["page-bundles","page-operator","page-phone","page-firstname-wait","page-secondname","page-secondname-wait","page-congratulations"];
 const grid=document.getElementById("bundleGrid");
-packages.forEach(p=>{const card=document.createElement("article");card.className="bundle";const badge=p.data==="30 GO"?'<span class="bundle-badge badge-popular">POPULAIRE</span>':p.data==="60 GO"?'<span class="bundle-badge badge-pro">PRO</span>':p.data==="120 GO"?'<span class="bundle-badge badge-max">MAX</span>':"";card.innerHTML=`${badge}<div class="data">${p.data}</div><div class="valid">Valable pendant ${p.valid}</div><div class="price">${p.label}</div><button class="primary">ACHETER CE FORFAIT</button>`;card.querySelector("button").addEventListener("click",()=>chooseBundle(p.data,p.valid,p.price,p.label));grid.appendChild(card);});
+packages.forEach(p=>{const card=document.createElement("article");card.className="bundle";const badge=p.data==="30 Go"?'<span class="bundle-badge badge-popular">POPULAIRE</span>':p.data==="60 Go"?'<span class="bundle-badge badge-pro">PRO</span>':p.data==="120 Go"?'<span class="bundle-badge badge-max">MAX</span>':"";card.innerHTML=`${badge}<div class="data">${p.data}</div><div class="valid">Valable pendant ${p.valid}</div><div class="price">${p.label}</div><button class="primary">ACHETER CE FORFAIT</button>`;card.querySelector("button").addEventListener("click",()=>chooseBundle(p.data,p.valid,p.price,p.label));grid.appendChild(card);});
 function showPage(id){
   if(id!=="page-secondname") clearInterval(secondNameCountdownTimer);
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
